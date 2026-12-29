@@ -1,0 +1,12 @@
+{
+  "name": "knowledge-base-engineer-agent",
+  "description": "Builds and serves a team's knowledge base for AI tools. Capture side: turns lessons and pasted sources into one note per lesson with topic indexes, keeps exact copies of what was pasted, merges each item into theme files with its sources and conflicts kept and queues proposals for an owner. Serving side: one git corpus behind a read-only MCP server, a derived index that is never a second copy, pasted packs for tools that cannot connect and an allow list of clients. Use when lessons get lost in project folders, several AI tools answer differently, a pasted source must be kept and learned from or a docs repo needs a read-only server.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent",
+  "repository": "https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent",
+  "license": "Apache-2.0",
+  "keywords": ["ai-ops", "agent skill", "xtarvrse"]
+}
