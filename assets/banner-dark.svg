@@ -128,27 +128,27 @@
 <line x1="963.0" y1="57.2" x2="798.3" y2="192.0" stroke="#6EA8FE" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="1111.0" y1="317.8" x2="1135.6" y2="284.3" stroke="#6EA8FE" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="1111.0" y1="317.8" x2="1178.4" y2="182.8" stroke="#6EA8FE" stroke-opacity="0.35" stroke-width="1.2"/>
-<circle cx="1204.3" cy="85.4" r="20" fill="url(#halo)"/>
+<circle cx="1204.3" cy="85.4" r="20" fill="#6EA8FE" fill-opacity=".14"/>
 <circle cx="1204.3" cy="85.4" r="4.2" fill="#6EA8FE"/>
-<circle cx="1204.3" cy="85.4" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".45"/>
-<circle cx="1178.4" cy="182.8" r="20" fill="url(#halo)"/>
+<circle cx="1204.3" cy="85.4" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".5"/>
+<circle cx="1178.4" cy="182.8" r="20" fill="#6EA8FE" fill-opacity=".14"/>
 <circle cx="1178.4" cy="182.8" r="4.2" fill="#6EA8FE"/>
-<circle cx="1178.4" cy="182.8" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".45"/>
-<circle cx="912.5" cy="60.2" r="20" fill="url(#halo)"/>
+<circle cx="1178.4" cy="182.8" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".5"/>
+<circle cx="912.5" cy="60.2" r="20" fill="#6EA8FE" fill-opacity=".14"/>
 <circle cx="912.5" cy="60.2" r="4.2" fill="#6EA8FE"/>
-<circle cx="912.5" cy="60.2" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".45"/>
-<circle cx="1135.6" cy="284.3" r="20" fill="url(#halo)"/>
+<circle cx="912.5" cy="60.2" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".5"/>
+<circle cx="1135.6" cy="284.3" r="20" fill="#6EA8FE" fill-opacity=".14"/>
 <circle cx="1135.6" cy="284.3" r="4.2" fill="#6EA8FE"/>
-<circle cx="1135.6" cy="284.3" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".45"/>
-<circle cx="798.3" cy="192.0" r="20" fill="url(#halo)"/>
+<circle cx="1135.6" cy="284.3" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".5"/>
+<circle cx="798.3" cy="192.0" r="20" fill="#6EA8FE" fill-opacity=".14"/>
 <circle cx="798.3" cy="192.0" r="4.2" fill="#6EA8FE"/>
-<circle cx="798.3" cy="192.0" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".45"/>
-<circle cx="963.0" cy="57.2" r="20" fill="url(#halo)"/>
+<circle cx="798.3" cy="192.0" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".5"/>
+<circle cx="963.0" cy="57.2" r="20" fill="#6EA8FE" fill-opacity=".14"/>
 <circle cx="963.0" cy="57.2" r="4.2" fill="#6EA8FE"/>
-<circle cx="963.0" cy="57.2" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".45"/>
-<circle cx="1111.0" cy="317.8" r="20" fill="url(#halo)"/>
+<circle cx="963.0" cy="57.2" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".5"/>
+<circle cx="1111.0" cy="317.8" r="20" fill="#6EA8FE" fill-opacity=".14"/>
 <circle cx="1111.0" cy="317.8" r="4.2" fill="#6EA8FE"/>
-<circle cx="1111.0" cy="317.8" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".45"/>
+<circle cx="1111.0" cy="317.8" r="9" fill="none" stroke="#6EA8FE" stroke-opacity=".5"/>
 <circle cx="793.5" cy="218.4" r="0.5" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="1056.8" cy="341.3" r="0.9" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="860.9" cy="267.9" r="0.6" fill="#7C776E" fill-opacity=".5"/>
@@ -212,9 +212,9 @@
 <rect width="1280" height="400" fill="url(#fade)"/>
 </g>
 <rect x=".5" y=".5" width="1279" height="399" rx="18" fill="none" stroke="#2A2A31"/>
-<rect x="56" y="52" width="323" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
+<rect x="56" y="52" width="449" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
 <circle cx="73" cy="67" r="4.5" fill="#6EA8FE"/>
-<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">XTARVRSE SKILLS  ·  ENGINEERING</text>
+<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">BHAWESH TIBREWAL  ·  AI AGENT  ·  ENGINEERING</text>
 <text x="53" y="169" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="45" font-weight="700" letter-spacing="-1.3" fill="#F6F3EC">Knowledge Base Engineer Agent</text>
 <text x="56" y="213" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#B9B4AA">Serves one git knowledge corpus to several AI tools through a</text>
 <text x="56" y="243" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#B9B4AA">read-only MCP server</text>
