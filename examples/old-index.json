@@ -1,0 +1,163 @@
+{
+ "files": {
+  "forms.md": "309c92d493f8728711ec6518418ef53258fd3df13d8946b330bb6eaa14fb0afd",
+  "launch.md": "4183964fa1a19f65a5ed6f35e3c620f1a9b44272bd1f94d57267921da5b0bd68",
+  "pricing.md": "b4da174593e1069b3d2fbc441494ed11d5ea3ad46991b66b57a622fc47c331f4"
+ },
+ "chunks": [
+  {
+   "path": "forms.md",
+   "heading": "Forms",
+   "lines": [
+    1,
+    2
+   ],
+   "sha": "111198a69a324efe",
+   "terms": [
+    "forms"
+   ]
+  },
+  {
+   "path": "forms.md",
+   "heading": "Show errors next to the field",
+   "lines": [
+    3,
+    5
+   ],
+   "sha": "b6fa384fc164a549",
+   "terms": [
+    "field",
+    "show",
+    "errors",
+    "next",
+    "put",
+    "error",
+    "message",
+    "beside",
+    "caused",
+    "sources",
+    "three",
+    "agency"
+   ]
+  },
+  {
+   "path": "forms.md",
+   "heading": "Keep the form short",
+   "lines": [
+    6,
+    7
+   ],
+   "sha": "fcf989ab62ea1d77",
+   "terms": [
+    "keep",
+    "form",
+    "short",
+    "ask",
+    "only",
+    "what",
+    "you",
+    "need",
+    "reply",
+    "long",
+    "forms",
+    "lose"
+   ]
+  },
+  {
+   "path": "launch.md",
+   "heading": "Launch checklist",
+   "lines": [
+    1,
+    2
+   ],
+   "sha": "06bd46305b0b38fc",
+   "terms": [
+    "launch",
+    "checklist"
+   ]
+  },
+  {
+   "path": "launch.md",
+   "heading": "Test the contact form",
+   "lines": [
+    3,
+    4
+   ],
+   "sha": "15f9ee4e9e72cd12",
+   "terms": [
+    "test",
+    "contact",
+    "form",
+    "send",
+    "real",
+    "message",
+    "phone",
+    "before",
+    "launch",
+    "email",
+    "goes",
+    "out"
+   ]
+  },
+  {
+   "path": "pricing.md",
+   "heading": "Pricing pages",
+   "lines": [
+    1,
+    2
+   ],
+   "sha": "9c4752a851bb8b2a",
+   "terms": [
+    "pricing",
+    "pages"
+   ]
+  },
+  {
+   "path": "pricing.md",
+   "heading": "Show the price range early",
+   "lines": [
+    3,
+    5
+   ],
+   "sha": "740c51d394680fde",
+   "terms": [
+    "range",
+    "show",
+    "price",
+    "early",
+    "say",
+    "first",
+    "screen",
+    "people",
+    "who",
+    "cannot",
+    "afford",
+    "leave"
+   ]
+  },
+  {
+   "path": "pricing.md",
+   "heading": "One plan per audience",
+   "lines": [
+    6,
+    7
+   ],
+   "sha": "b6243afd358787aa",
+   "terms": [
+    "one",
+    "plan",
+    "per",
+    "audience",
+    "mix",
+    "agency",
+    "solo",
+    "plans",
+    "single",
+    "table"
+   ]
+  }
+ ],
+ "refused": [
+  "client-secrets.md"
+ ]
+}

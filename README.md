@@ -1,25 +1,93 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Knowledge Base Engineer Agent: Serves one git knowledge corpus to several AI tools through a read-only MCP server. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Knowledge Base Engineer Agent: Serves one git knowledge corpus to several AI tools through a read-only MCP server. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Knowledge Base Engineer Agent: AI knowledge base builder for AI tools
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/knowledge-base-engineer-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/knowledge-base-engineer-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/knowledge-base-engineer-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/knowledge-base-engineer-agent/SKILL.md)
+<h3>Let every AI tool answer from one shared playbook, and see when it goes out of date.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/knowledge-base-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of build_index.py: it names the edited note as stale, rebuilds the index while refusing one secrets file, then reports it fresh." width="100%"></picture></p>
 
 </div>
 
 **Knowledge Base Engineer Agent** is a free, open-source AI agent skill. It captures lessons and pasted sources into notes any project can find, and serves one git knowledge corpus to several AI tools through a read-only MCP server. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>Answers point to a file and line</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Answers point to a file and line: a captured run" width="470">
+
+A search returns the note and its line range, so the answer is read from the source and not from a copy.
+
+<br clear="all">
+
+<h3>Secret-looking files stay out</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Secret-looking files stay out: a captured run" width="470">
+
+Files named like secrets, tokens or keys are refused when the index is built and counted in the output.
+
+<br clear="all">
+
+<h3>Two views, both kept</h3>
+
+<img align="right" src="assets/row-3.svg" alt="Two views, both kept: quoted from the worked example" width="470">
+
+When a new source disagrees with a lesson, both views stay with their sources and are marked disputed.
+
+<br clear="all">
+
+<h3>A tool with no connection still gets it</h3>
+
+<img align="right" src="assets/row-4.svg" alt="A tool with no connection still gets it: quoted from the worked example" width="470">
+
+An assistant that cannot connect gets a generated pack stamped with its build date.
+
+<br clear="all">
+
+**What it won't do:** deciding where each fact should live (use the [Context Engineer Agent](https://github.com/bhaweshtibrewal/context-engineer-agent)) or splitting one long rules file (use the [Context Librarian Agent](https://github.com/bhaweshtibrewal/context-librarian-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+1. Maps the corpus and the AI tools, noting which can connect to an MCP server.
+2. Splits knowledge into layers: a locked core in instructions, deeper packs as files and the rest pulled on demand.
+3. Builds a derived index (`scripts/build_index.py`) with pointers, hashes and terms but no copy of the text.
+4. Fails CI when the index is stale and defines a read-only server contract that cites path and lines.
+5. Generates client packs that state their build date and whether the tool has a live connection.
+6. Captures lessons: exact copies of pasted sources, one note per lesson, theme files that keep every source and
+   disagreement, one cross-project index and a proposal queue an owner approves.
+
+The script uses only the Python standard library. It never writes to the corpus. Run the tests with `python3 tests/run_all.py`.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent
+cd knowledge-base-engineer-agent/examples
+python3 ../skills/knowledge-base-engineer-agent/scripts/build_index.py kb/ --check old-index.json
+python3 ../skills/knowledge-base-engineer-agent/scripts/build_index.py kb/ --out fresh.json
+python3 ../skills/knowledge-base-engineer-agent/scripts/build_index.py kb/ --check fresh.json
+python3 ../skills/knowledge-base-engineer-agent/scripts/build_index.py kb/ --search "error message field" --index fresh.json
+```
+
+</details>
 
 ## Quick install
 
@@ -45,17 +113,40 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
-1. Maps the corpus and the AI tools, noting which can connect to an MCP server.
-2. Splits knowledge into layers: a locked core in instructions, deeper packs as files and the rest pulled on demand.
-3. Builds a derived index (`scripts/build_index.py`) with pointers, hashes and terms but no copy of the text.
-4. Fails CI when the index is stale and defines a read-only server contract that cites path and lines.
-5. Generates client packs that state their build date and whether the tool has a live connection.
-6. Captures lessons: exact copies of pasted sources, one note per lesson, theme files that keep every source and
-   disagreement, one cross-project index and a proposal queue an owner approves.
+## First run
 
-The script uses only the Python standard library. It never writes to the corpus. Run the tests with `python3 tests/run_all.py`.
+On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
+`.crew/knowledge-base-engineer-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+defaults. It finds your docs folders and any digests other content is built from, then asks who may read each layer. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+variable names.
+
+## How it works
+
+1. The skill is one folder: `skills/knowledge-base-engineer-agent/SKILL.md`.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Never invent facts, numbers or quotes.
+- One source of truth: the files in git. The index is derived and rebuilt. Never write a rule in two places.
+- The server is read-only. No tool writes to the corpus through it.
+- Keep secrets, credentials, personal data and customer records out of the corpus. The indexer refuses known secret paths.
+- A pasted client pack says it cannot reach the server and gives the date it was made. A model told to call a server it does not have will pretend it did.
+- Only listed clients connect. Access is reviewed when people or tools change.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -79,32 +170,10 @@ Build the index for our docs folder and add a CI check that fails when it is sta
 Here is a thread of posts I pasted. Keep an exact copy, split it per post and merge what we learn into our theme files.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/knowledge-base-engineer-agent/SKILL.md`.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
-- One source of truth: the files in git. The index is derived and rebuilt. Never write a rule in two places.
-- The server is read-only. No tool writes to the corpus through it.
-- Keep secrets, credentials, personal data and customer records out of the corpus. The indexer refuses known secret paths.
-- A pasted client pack says it cannot reach the server and gives the date it was made. A model told to call a server it does not have will pretend it did.
-- Only listed clients connect. Access is reviewed when people or tools change.
-
-## First run
-
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/knowledge-base-engineer-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It finds your docs folders and any digests other content is built from, then asks who may read each layer. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -112,7 +181,7 @@ Knowledge Base Engineer Agent is one folder in the open Agent Skills format (`sk
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install knowledge-base-engineer-agent@xtarvrse-skills` or copy `skills/knowledge-base-engineer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install knowledge-base-engineer-agent@bhaweshtibrewal` or copy `skills/knowledge-base-engineer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/knowledge-base-engineer-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -135,15 +204,20 @@ mkdir -p ~/.agents/skills && cp -R knowledge-base-engineer-agent/skills/knowledg
 
 Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Knowledge Base Engineer Agent?
 
-Knowledge Base Engineer Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It captures lessons and pasted sources into notes any project can find, and serves one git knowledge corpus to several AI tools through a read-only MCP server.
+Knowledge Base Engineer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It captures lessons and pasted sources into notes any project can find, and serves one git knowledge corpus to several AI tools through a read-only MCP server.
 
 ### Is Knowledge Base Engineer Agent a Claude skill?
 
-Yes. Knowledge Base Engineer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Knowledge Base Engineer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Knowledge Base Engineer Agent work with ChatGPT and Gemini?
 
@@ -165,13 +239,18 @@ Run `npx skills add bhaweshtibrewal/knowledge-base-engineer-agent`. The other ro
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install knowledge-base-engineer-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install knowledge-base-engineer-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -203,6 +282,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -216,7 +300,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -233,6 +317,8 @@ pip install skills-ref && agentskills validate skills/knowledge-base-engineer-ag
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -252,4 +338,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Knowledge Base Engineer Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)

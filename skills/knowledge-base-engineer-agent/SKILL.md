@@ -1,13 +1,13 @@
 ---
 name: knowledge-base-engineer-agent
 description: >-
-  Builds and serves a team's knowledge base for AI tools. Capture side: turns lessons and pasted sources into one note per lesson with topic indexes, keeps exact copies of what was pasted, merges each item into theme files with its sources and conflicts kept and queues proposals for an owner. Serving side: one git corpus behind a read-only MCP server, a derived index that is never a second copy, pasted packs for tools that cannot connect and an allow list of clients. Use when lessons get lost in project folders, several AI tools answer differently, a pasted source must be kept and learned from or a docs repo needs a read-only server.
+  Use when lessons get lost in project folders, several AI tools answer the same question differently or a docs repo needs a read-only server for assistants. Also for building a read-only MCP server over your docs, choosing which tools may connect, keeping a pasted article and learning from it and feeding an assistant that cannot use MCP. Turns lessons into one note per topic, keeps exact copies of what was pasted, merges each item into theme files with sources and disagreements kept, builds a search index of pointers that never holds a second copy and flags it when the files change. Not for deciding where each fact should live (use context-engineer-agent) or for splitting one long rules file (use context-librarian-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Knowledge Base Engineer Agent
@@ -174,8 +174,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `knowledge-base-engineer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent and opens a pull request that adds the
-  text to `skills/knowledge-base-engineer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/knowledge-base-engineer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
