@@ -1,6 +1,6 @@
 {
   "description": "Knowledge Base Engineer Agent: AI knowledge base builder for AI tools, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It builds and serves a team's knowledge base for AI tools: one note per lesson with topic indexes, exact copies of pasted sources and retrieval that agents can use. Apache-2.0.",
-  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/knowledge-base-engineer-agent/",
   "topics": [
     "knowledge-base",
     "knowledge-management",
