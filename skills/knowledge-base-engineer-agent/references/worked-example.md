@@ -22,5 +22,5 @@ Invented company: a nine-person web agency with two AI assistants. One can conne
 
 ## Result
 
-- 14 items in, 1 new lesson, 3 strengthened, 1 disputed, 1 proposal approved.
+- 14 items in: 3 of them strengthened one lesson, 1 left a lesson disputed, 1 claim is unverified. 1 proposal approved.
 - No outside text left the private intake folder.
