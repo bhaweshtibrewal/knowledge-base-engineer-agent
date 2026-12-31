@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Knowledge Base Engineer Agent: Serves one git knowledge corpus to several AI tools through a read-only MCP server. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Knowledge Base Engineer Agent: One folder of notes. Every AI tool answers from it with the file and the lines. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Knowledge Base Engineer Agent: AI knowledge base builder for AI tools
 
-<h3>Let every AI tool answer from one shared playbook, and see when it goes out of date.</h3>
+<h3>One folder of notes. Every AI tool answers from it with the file and the lines.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of build_index.py: it names the edited note as stale, rebuilds the index while refusing one secrets file, then reports it fresh." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of serve.py: a question about refunds is answered from three notes, each with its file and lines. A file named like a token is not served." width="100%"></picture></p>
 
 </div>
 
@@ -23,11 +23,11 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Answers point to a file and line</h3>
+<h3>It says when the index is old</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Answers point to a file and line: a captured run" width="470">
+<img align="right" src="assets/row-1.svg" alt="It says when the index is old: a captured run" width="470">
 
-A search returns the note and its line range, so the answer is read from the source and not from a copy.
+Edit a note and the check names it, so nobody searches yesterday's text without knowing.
 
 <br clear="all">
 
@@ -84,20 +84,12 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent
 cd knowledge-base-engineer-agent/examples
+python3 ../skills/knowledge-base-engineer-agent/scripts/serve.py acme-notes --try "refund after 30 days"
 python3 ../skills/knowledge-base-engineer-agent/scripts/build_index.py kb/ --check old-index.json
 python3 ../skills/knowledge-base-engineer-agent/scripts/build_index.py kb/ --out fresh.json
-python3 ../skills/knowledge-base-engineer-agent/scripts/build_index.py kb/ --check fresh.json
-python3 ../skills/knowledge-base-engineer-agent/scripts/build_index.py kb/ --search "error message field" --index fresh.json
 ```
 
 </details>
-
-## What the script does not do
-
-The server is read-only, runs on your machine, opens no port and needs no account. A changed note is served at the next question.
-It matches words, not meaning. It cannot find every secret, so keep them out of the folder. A web app that only takes servers on
-the internet cannot use it as it is. `python3 scripts/serve.py <notes> --setup` prints the lines for Claude Code, Codex and other
-clients.
 
 ## Quick install
 
@@ -175,6 +167,18 @@ We have no notes yet. Ask me the five facts people get wrong most and write them
 Show me what an assistant would get for 'cancel subscription' before we connect anything.
 Which of our notes say the same thing twice?
 ```
+
+</details>
+
+<details>
+<summary><b>What it does not do</b></summary>
+
+## What the script does not do
+
+The server is read-only, runs on your machine, opens no port and needs no account. A changed note is served at the next question.
+It matches words, not meaning. It cannot find every secret, so keep them out of the folder. A web app that only takes servers on
+the internet cannot use it as it is. `python3 scripts/serve.py <notes> --setup` prints the lines for Claude Code, Codex and other
+clients.
 
 </details>
 
