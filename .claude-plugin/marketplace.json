@@ -1,6 +1,6 @@
 {
   "name": "knowledge-base-engineer-agent",
-  "description": "Use when lessons get lost in project folders, several AI tools answer the same question differently or a docs repo needs a read-only server for assistants. Also for building a read-only MCP server over your docs, choosing which tools may connect, keeping a pasted article and learning from it and feeding an assistant that cannot use MCP. Turns lessons into one note per topic, keeps exact copies of what was pasted, merges each item into theme files with sources and disagreements kept, builds a search index of pointers that never holds a second copy and flags it when the files change. Not for deciding where each fact should live (use context-engineer-agent) or for splitting one long rules file (use context-librarian-agent).",
+  "description": "Use when several AI tools answer the same question differently, when you want Claude, Codex and other assistants to answer from one folder of notes, when a docs repo needs a read-only MCP server or lessons get lost in project folders. Ships the server: one Python file with search, fetch, core and version over your Markdown notes, on your own machine, with no account and no copy of the text. Also for choosing which tools may connect, keeping a pasted article and learning from it and feeding an assistant that cannot use MCP. Keeps one note per topic, exact copies of what was pasted and theme files with sources and disagreements. Not for deciding where each fact should live (use context-engineer-agent) or for splitting one long rules file (use context-librarian-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "knowledge-base-engineer-agent",
       "source": "./",
-      "description": "Use when lessons get lost in project folders, several AI tools answer the same question differently or a docs repo needs a read-only server for assistants. Also for building a read-only MCP server over your docs, choosing which tools may connect, keeping a pasted article and learning from it and feeding an assistant that cannot use MCP. Turns lessons into one note per topic, keeps exact copies of what was pasted, merges each item into theme files with sources and disagreements kept, builds a search index of pointers that never holds a second copy and flags it when the files change. Not for deciding where each fact should live (use context-engineer-agent) or for splitting one long rules file (use context-librarian-agent)."
+      "description": "Use when several AI tools answer the same question differently, when you want Claude, Codex and other assistants to answer from one folder of notes, when a docs repo needs a read-only MCP server or lessons get lost in project folders. Ships the server: one Python file with search, fetch, core and version over your Markdown notes, on your own machine, with no account and no copy of the text. Also for choosing which tools may connect, keeping a pasted article and learning from it and feeding an assistant that cannot use MCP. Keeps one note per topic, exact copies of what was pasted and theme files with sources and disagreements. Not for deciding where each fact should live (use context-engineer-agent) or for splitting one long rules file (use context-librarian-agent)."
     }
   ]
 }

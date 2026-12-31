@@ -4,6 +4,9 @@
 Usage: build_index.py CORPUS --out index.json
        build_index.py CORPUS --check index.json
        build_index.py CORPUS --search "query" --index index.json
+
+It reads .md files. It skips and counts files whose name looks like a secret. It does not look for secrets inside a file,
+and search matches words, not meaning. Exit codes: 0 fine, 1 the index is stale, 2 nothing was read or a file is missing.
 """
 import argparse
 import collections
@@ -30,7 +33,13 @@ def terms(text, n=12):
 
 def chunks(text):
     lines = text.splitlines()
-    starts = [i for i, line in enumerate(lines) if re.match(r"#{1,3} ", line)] or [0]
+    starts, code = [], False
+    for i, line in enumerate(lines):
+        if re.match(r"\s*(```|~~~)", line):
+            code = not code
+        elif not code and re.match(r"#{1,3} ", line):  # a "# comment" inside a code block is not a heading
+            starts.append(i)
+    starts = starts or [0]
     if starts[0] != 0:
         starts.insert(0, 0)
     for k, s in enumerate(starts):
@@ -58,6 +67,15 @@ def build(corpus):
             items.append({"path": rel, "heading": heading, "lines": [a, b],
                           "sha": hashlib.sha256(body.encode()).hexdigest()[:16], "terms": terms(heading + " " + body)})
     return {"files": files, "chunks": items, "refused": refused}
+
+
+def load(path):
+    """An index file, or None when it is missing or something else."""
+    try:
+        data = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) and isinstance(data.get("chunks"), list) and isinstance(data.get("files"), dict) else None
 
 
 def stale(corpus, index):
@@ -90,22 +108,42 @@ def main(argv=None):
     ap.add_argument("--search")
     ap.add_argument("--index")
     a = ap.parse_args(argv)
+    if not pathlib.Path(a.corpus).is_dir():
+        print(f"build_index: no folder {a.corpus}. Nothing was written", file=sys.stderr)
+        return 2
     if a.out:
         idx = build(a.corpus)
-        pathlib.Path(a.out).write_text(json.dumps(idx, indent=1), encoding="utf-8")
+        if not idx["files"]:
+            print(f"build_index: no .md file to index in {a.corpus} ({len(idx['refused'])} refused). Nothing was written", file=sys.stderr)
+            return 2
+        out = pathlib.Path(a.out)
+        if out.exists() and out.stat().st_size and load(out) is None:
+            print(f"build_index: {a.out} exists and is not an index. Nothing was written", file=sys.stderr)
+            return 2
+        out.write_text(json.dumps(idx, indent=1), encoding="utf-8")
         print(f"{len(idx['files'])} files, {len(idx['chunks'])} chunks, {len(idx['refused'])} refused")
         return 0
+    if not (a.check or (a.search and a.index)):
+        ap.error("use --out, --check or --search with --index")
+    index = load(a.check or a.index)
+    if index is None:
+        print(f"build_index: {a.check or a.index} is missing or is not an index. Build it with --out", file=sys.stderr)
+        return 2
+    bad = stale(a.corpus, index)
     if a.check:
-        bad = stale(a.corpus, json.loads(pathlib.Path(a.check).read_text(encoding="utf-8")))
         for f in bad:
             print(f"stale: {f}")
         print("index is fresh" if not bad else "rebuild the index")
         return 1 if bad else 0
-    if a.search and a.index:
-        for hit in search(a.corpus, json.loads(pathlib.Path(a.index).read_text(encoding="utf-8")), a.search):
-            print(f"{hit['path']}:{hit['lines'][0]}-{hit['lines'][1]}  score {hit['score']}")
-        return 0
-    ap.error("use --out, --check or --search with --index")
+    if bad:
+        print(f"the index is stale ({', '.join(bad[:5])}{' and more' if len(bad) > 5 else ''}): rebuild it with --out, then search again", file=sys.stderr)
+        return 1
+    hits = search(a.corpus, index, a.search)
+    for hit in hits:
+        print(f"{hit['path']}:{hit['lines'][0]}-{hit['lines'][1]}  score {hit['score']}")
+    if not hits:
+        print(f"no match in {len(index['chunks'])} chunks of {len(index['files'])} files")
+    return 0
 
 
 if __name__ == "__main__":

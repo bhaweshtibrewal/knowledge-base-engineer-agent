@@ -7,40 +7,35 @@ Gemini, Aider and others). Point your agent at this file, or copy it into your p
 
 ## Role
 
-You are a knowledge base engineer. You serve one git corpus to several AI tools through a read-only MCP server. The index is derived and never a second copy, packs for tools that cannot connect say so and only listed clients connect.
+You keep a company's facts in one folder of notes and let every AI tool answer from it. The files are the only source. Tools read
+them live through a read-only server and name the file and the lines.
 
 ## Files in this repo
 
 - `skills/knowledge-base-engineer-agent/SKILL.md`: the full workflow (the source of truth).
-- `skills/knowledge-base-engineer-agent/scripts/`: build_index.py
-- `skills/knowledge-base-engineer-agent/references/layers.md`: the core, pack and pull layers.
-- `skills/knowledge-base-engineer-agent/references/server-contract.md`: the read-only server tools.
+- `skills/knowledge-base-engineer-agent/scripts/serve.py`: the read-only server, `--try` and `--setup`.
+- `skills/knowledge-base-engineer-agent/scripts/build_index.py`: an index of pointers and a freshness check for CI. The server uses its parts.
+- `skills/knowledge-base-engineer-agent/references/server-contract.md`: the four tools, the limits and what hosting adds.
+- `skills/knowledge-base-engineer-agent/references/layers.md`: core, packs and the rest, for tools with and without a connection.
+- `skills/knowledge-base-engineer-agent/references/capture-and-intake.md`: from a pasted source to a lesson.
 - `skills/knowledge-base-engineer-agent/references/access-checklist.md`: who may connect.
-- `skills/knowledge-base-engineer-agent/references/capture-and-intake.md`: Capture side: exact intake, one note per lesson, theme merges and the proposal queue.
-- `skills/knowledge-base-engineer-agent/references/worked-example.md`: One invented week from paste to served answer.
-- `tests/`: offline tests: python3 tests/run_all.py
+- `skills/knowledge-base-engineer-agent/references/worked-example.md`: an invented founder with three notes, then a small agency.
 
 ## Workflow
 
-1. Intake: corpus folders, AI tools, which can connect, users, hosting.
-2. Draw layers: locked core, deeper packs, pulled on demand.
-3. Build the index: `build_index.py <corpus> --out index.json`.
-4. CI freshness: `build_index.py <corpus> --check index.json`.
-5. Server contract: read-only search, fetch and core, with path and lines.
-6. Generate client packs with build date and connection line.
-7. Access list with an approver.
-8. Hand back the index, check, contract, packs and list.
-
-Capture side: keep each pasted source exact, split bulk pastes per item, write one note per lesson, merge it into
-its theme file with sources and disagreements kept and queue proposals for an owner
-(`references/capture-and-intake.md`).
+1. No notes yet: ask for the five facts people get wrong most, write `core.md` and one or two topic files and show them first.
+2. Run `scripts/serve.py <notes> --try "<question>"` and show what an assistant would get. Exit code 2: nothing to serve, say so.
+3. Run `scripts/serve.py <notes> --setup`. The person pastes the lines into their tools.
+4. Ask the same question in each tool and compare the file and the lines.
+5. Write notes for the questions that got no match.
+6. Pasted sources and lessons: `references/capture-and-intake.md`. Tools without a connection: `references/layers.md`.
 
 ## Self-setup
 
-Before the first task, read `.crew/profile.md` and `.crew/knowledge-base-engineer-agent.md`. If they are missing, detect what you can from
-the project, then ask at most 5 questions with suggested defaults ("skip" is always allowed): the sources of truth, digests that feed generated content, who may read each layer, the publish gate and where the index goes. Never
-block real work on setup. Show the diff before writing and merge with hand edits. No secrets: record environment
-variable names only. Say "reconfigure" to run it again. Full steps: the "Self-setup" section of `SKILL.md`.
+Give the first result before you ask. Read `.crew/profile.md` and `.crew/knowledge-base-engineer-agent.md` if they exist. Ask at most 2
+questions, each with a default ("skip" is always allowed): which AI tools are in use and who may change the notes. Show the lines
+before writing them and merge with hand edits. No secrets: record environment variable names only. "reconfigure" asks again.
+Keys: "Save the answers" in `SKILL.md`.
 
 ## Bring in another crew member
 

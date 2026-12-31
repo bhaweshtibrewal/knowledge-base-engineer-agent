@@ -5,7 +5,7 @@
 Knowledge Base Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -32,3 +32,8 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [CITATION.cff](https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent/blob/main/CITATION.cff): how to cite this repo
 - [capture-and-intake.md](https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent/blob/main/skills/knowledge-base-engineer-agent/references/capture-and-intake.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent/blob/main/skills/knowledge-base-engineer-agent/references/worked-example.md): reference the skill loads on demand
+- [serve.py](https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent/blob/main/skills/knowledge-base-engineer-agent/scripts/serve.py): standard-library script the skill runs
+- [build_index.py](https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent/blob/main/skills/knowledge-base-engineer-agent/scripts/build_index.py): standard-library script the skill runs
+- [server-contract.md](https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent/blob/main/skills/knowledge-base-engineer-agent/references/server-contract.md): reference the skill loads on demand
+- [layers.md](https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent/blob/main/skills/knowledge-base-engineer-agent/references/layers.md): reference the skill loads on demand
+- [access-checklist.md](https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent/blob/main/skills/knowledge-base-engineer-agent/references/access-checklist.md): reference the skill loads on demand

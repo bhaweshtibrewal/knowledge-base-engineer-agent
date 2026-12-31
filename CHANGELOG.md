@@ -2,6 +2,17 @@
 
 All notable changes to Knowledge Base Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/serve.py` is a working read-only MCP server over a folder of Markdown notes, with `--try` to see an answer before
+  you connect anything and `--setup` for the lines your clients need. Until now this agent only described such a server.
+- It speaks MCP 2026-07-28 and the earlier versions, runs on your machine and opens no port. Tests talk to it over a real pipe.
+- Fixed: `build_index.py --out` on a folder that does not exist wrote an empty index over the old one and ended as fine. It is an
+  error now and nothing is written. It also refuses to write over a file that is not an index.
+- Fixed: `--search` crashed when a file was deleted after the index was built. It says "the index is stale: rebuild it".
+- Fixed: `--search` without a match printed nothing. It says how many sections it searched.
+- Fixed: a `# comment` inside a code block was taken for a heading. Rebuild your index once after the update.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.
