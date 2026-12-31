@@ -2,6 +2,14 @@
 
 All notable changes to Knowledge Base Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- Fixed: the tool `version` of the server ran `git log` in the notes folder. A folder that came with its own `.git/config` could start a program on your computer that way. The git call no longer starts anything that config names. A plain `git clone` does not bring such a config, a zip or a copied folder can.
+- Fixed: a heading that looks like a key or a password was sent in the line above the text. It is hidden now.
+- Fixed: of a private key only the first line was hidden. All lines from BEGIN to END are hidden now, and the rest of the note when END is missing.
+- Fixed: a dead link or a folder with a name that ends in `.md` stopped the server and the index.
+- Fixed: `build_index.py --out` read a linked `.md` file that lies outside the folder and put its most used words in the index. It leaves such links out and says how many. If your index was made from a folder with such links, build it again.
+
 ## v0.5.0
 
 - New: `scripts/serve.py` is a working read-only MCP server over a folder of Markdown notes, with `--try` to see an answer before

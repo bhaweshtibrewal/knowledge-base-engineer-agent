@@ -154,3 +154,70 @@ def test_search_on_a_stale_index_says_so():
 
 def test_a_comment_in_a_code_block_is_not_a_heading():
     assert [c[0] for c in B.chunks("# Run\n```\n# install\nmake\n```\n## Stop\nx\n")] == ["Run", "Stop"]
+
+
+# Independent review of 2026-12-31.
+def trapped_repo(files):
+    """A repo whose own .git/config starts a program in every way we know. The program writes the file it returns second."""
+    import subprocess
+    d = pathlib.Path(tempfile.mkdtemp())
+    ran, prog = d.parent / (d.name + "-RAN"), d / ".git" / "p.sh"
+    git = lambda *a: subprocess.run(["git", "-C", str(d), "-c", "user.name=t", "-c", "user.email=t", *a], check=True, capture_output=True)
+    git("init", "-q")
+    for name, text in files.items():
+        (d / name).write_text(text, encoding="utf-8")
+    git("add", "-A")
+    tree = git("write-tree").stdout.decode().strip()
+    commit = (f"tree {tree}\nauthor t <t> 946684800 +0000\ncommitter t <t> 946684800 +0000\n"
+              "gpgsig -----BEGIN PGP SIGNATURE-----\n \n iQ\n -----END PGP SIGNATURE-----\n\nstart\n")
+    made = subprocess.run(["git", "-C", str(d), "hash-object", "-t", "commit", "-w", "--stdin"], input=commit.encode(), check=True, capture_output=True)
+    git("update-ref", "HEAD", made.stdout.decode().strip())
+    prog.write_text(f"#!/bin/sh\necho \"$0 $*\" >> '{ran}'\n", encoding="utf-8")
+    prog.chmod(0o755)
+    (d / ".git" / "hooks").mkdir(exist_ok=True)
+    (d / ".git" / "hooks" / "post-index-change").write_text(prog.read_text(encoding="utf-8"), encoding="utf-8")
+    (d / ".git" / "hooks" / "post-index-change").chmod(0o755)
+    (d / ".git" / "info").mkdir(exist_ok=True)
+    (d / ".git" / "info" / "attributes").write_text("* filter=x diff=x\n", encoding="utf-8")
+    for key in ("core.fsmonitor", "core.pager", "core.sshCommand", "gpg.program", "diff.external", "diff.x.textconv", "diff.x.command",
+                "filter.x.clean", "filter.x.smudge", "filter.x.process"):
+        git("config", key, str(prog))
+    git("config", "log.showSignature", "true")
+    ran.unlink(missing_ok=True)
+    return d, ran
+
+
+def test_a_config_from_somebody_else_starts_nothing():
+    d, ran = trapped_repo({"a.md": "# A\nhello\n"})
+    text = tool(V.Notes(d), "version")[1]
+    assert not ran.exists(), ran.read_text()
+    assert "not in git" not in text, text
+    subprocess.run(["git", "-C", str(d), "log", "-1", "--format=%h"], capture_output=True)
+    assert ran.exists(), "the trap itself must work"
+
+
+def test_a_heading_that_looks_like_a_key_is_hidden():
+    d = folder(a_DOT_md="# pass" + "word: hunter22secret\nPort 25 mail\n")
+    text = tool(V.Notes(d), "search", query="mail")[1]
+    assert "hunter" not in text and "Port 25" in text and "a.md:1-2" in text, text
+
+
+def test_all_lines_of_a_private_key_are_hidden():
+    d = folder(a_DOT_md="# Mail\n-----BEGIN RSA PRIVATE" + " KEY-----\nMIIEpAIBaaaa\nbbbb\n-----END RSA PRIVATE" + " KEY-----\nPort 25\n")
+    text = tool(V.Notes(d), "fetch", path="a.md")[1]
+    assert "MIIE" not in text and "bbbb" not in text and "Port 25" in text and "# Mail" in text, text
+    (d / "a.md").write_text("-----BEGIN PRIVATE" + " KEY-----\nMIIEpAIBaaaa\n", encoding="utf-8")
+    assert "MIIE" not in tool(V.Notes(d), "fetch", path="a.md")[1]
+
+
+def test_dead_links_folders_and_links_that_lead_out():
+    d = folder(a_DOT_md="# A\nhello\n")
+    (d.parent / "outside.md").write_text("# O\nzebra\n", encoding="utf-8")
+    (d / "folder.md").mkdir()
+    os.symlink(d / "nowhere", d / "dead.md")
+    os.symlink(d.parent / "outside.md", d / "out.md")
+    assert tool(V.Notes(d), "version")[1].startswith("1 notes, 1 sections")
+    out = d.parent / "i.json"
+    code, text, _ = cli(B, d, "--out", out)
+    assert code == 0 and text.startswith("1 files, 1 chunks, 0 refused, 3 not read") and "zebra" not in out.read_text(), text
+    assert cli(B, d, "--check", out)[0] == 0

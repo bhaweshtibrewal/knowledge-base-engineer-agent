@@ -5,7 +5,7 @@ Usage: build_index.py CORPUS --out index.json
        build_index.py CORPUS --check index.json
        build_index.py CORPUS --search "query" --index index.json
 
-It reads .md files. It skips and counts files whose name looks like a secret. It does not look for secrets inside a file,
+It reads .md files. It skips and counts files whose name looks like a secret and links that are dead or lead out of the folder. It does not look for secrets inside a file,
 and search matches words, not meaning. Exit codes: 0 fine, 1 the index is stale, 2 nothing was read or a file is missing.
 """
 import argparse
@@ -56,17 +56,20 @@ def file_hash(p):
 
 def build(corpus):
     corpus = pathlib.Path(corpus)
-    files, items, refused = {}, [], []
+    files, items, refused, links = {}, [], [], []
     for p in sorted(corpus.rglob("*.md")):
         rel = p.relative_to(corpus).as_posix()
         if denied(rel):
             refused.append(rel)
             continue
+        if not p.is_file() or corpus.resolve() not in p.resolve().parents:
+            links.append(rel)
+            continue
         files[rel] = file_hash(p)
         for heading, a, b, body in chunks(p.read_text(encoding="utf-8", errors="ignore")):
             items.append({"path": rel, "heading": heading, "lines": [a, b],
                           "sha": hashlib.sha256(body.encode()).hexdigest()[:16], "terms": terms(heading + " " + body)})
-    return {"files": files, "chunks": items, "refused": refused}
+    return {"files": files, "chunks": items, "refused": refused, "links": links}
 
 
 def load(path):
@@ -121,7 +124,8 @@ def main(argv=None):
             print(f"build_index: {a.out} exists and is not an index. Nothing was written", file=sys.stderr)
             return 2
         out.write_text(json.dumps(idx, indent=1), encoding="utf-8")
-        print(f"{len(idx['files'])} files, {len(idx['chunks'])} chunks, {len(idx['refused'])} refused")
+        print(f"{len(idx['files'])} files, {len(idx['chunks'])} chunks, {len(idx['refused'])} refused"
+              + (f", {len(idx['links'])} not read (a folder, a dead link or a link that leads out)" if idx["links"] else ""))
         return 0
     if not (a.check or (a.search and a.index)):
         ap.error("use --out, --check or --search with --index")
