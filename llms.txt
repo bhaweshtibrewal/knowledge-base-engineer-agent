@@ -1,6 +1,6 @@
 # Knowledge Base Engineer Agent
 
-> Knowledge Base Engineer Agent: AI knowledge base builder for AI tools, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It builds and serves a team's knowledge base for AI tools: one note per lesson with topic indexes, exact copies of pasted sources and retrieval that agents can use. Free under Apache-2.0.
+> Knowledge Base Engineer Agent: AI knowledge base builder for AI tools, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. One folder of notes. Every AI tool answers from it with the file and the lines. Ships the server: one Python file with search, fetch, core and version over your Markdown notes, on your own machine, with no account and no copy of the text. Keeps one note per topic, exact copies of what was pasted and theme files with sources and disagreements. Free under Apache-2.0.
 
 Knowledge Base Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/knowledge-base-engineer-agent. Apache-2.0. See NOTICE.
