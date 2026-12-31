@@ -19,27 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Knowledge Base Engineer Agent** is a free, open-source AI agent skill. It captures lessons and pasted sources into notes any project can find, and serves one git knowledge corpus to several AI tools through a read-only MCP server. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Knowledge Base Engineer Agent** is a free, open-source AI agent skill. It serves one folder of Markdown notes to every AI tool you use. The read-only MCP server for it is in this repo. It also turns lessons and pasted sources into notes any project can find. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**One folder of notes, and every AI tool answers from it.** The server is in this repo. Try it before you connect anything:
-
-```text
-$ python3 scripts/serve.py examples/acme-notes --try "refund after 30 days"
-billing.md:3-6 (Refunds)
-## Refunds
-Full refund within 30 days, no reason needed. After 30 days no refund, but they can stop at any time.
-Decided 2026-06-02. It replaces the 14 days on the old pricing page.
-...
-(3 notes, 6 sections. Not served because of the name: api-token.md)
-
-$ python3 scripts/serve.py <notes> --setup      # the lines for Claude Code, Codex and other clients
-```
-
-Shortened, from the invented notes in `examples/acme-notes`. It is read-only, runs on your machine, opens no port and needs no
-account. A changed note is served at the next question. It matches words, not meaning. It cannot find every secret, so keep them
-out of the folder. A web app that only takes servers on the internet cannot use it as it is.
 
 <h3>Answers point to a file and line</h3>
 
@@ -109,6 +91,13 @@ python3 ../skills/knowledge-base-engineer-agent/scripts/build_index.py kb/ --sea
 ```
 
 </details>
+
+## What the script does not do
+
+The server is read-only, runs on your machine, opens no port and needs no account. A changed note is served at the next question.
+It matches words, not meaning. It cannot find every secret, so keep them out of the folder. A web app that only takes servers on
+the internet cannot use it as it is. `python3 scripts/serve.py <notes> --setup` prints the lines for Claude Code, Codex and other
+clients.
 
 ## Quick install
 
