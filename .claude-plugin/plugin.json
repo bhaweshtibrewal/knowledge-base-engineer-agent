@@ -1,7 +1,7 @@
 {
   "name": "knowledge-base-engineer-agent",
   "description": "Use when several AI tools answer the same question differently, when you want Claude, Codex and other assistants to answer from one folder of notes, when a docs repo needs a read-only MCP server or lessons get lost in project folders. Ships the server: one Python file with search, fetch, core and version over your Markdown notes, on your own machine, with no account and no copy of the text. Also for choosing which tools may connect, keeping a pasted article and learning from it and feeding an assistant that cannot use MCP. Keeps one note per topic, exact copies of what was pasted and theme files with sources and disagreements. Not for deciding where each fact should live (use context-engineer-agent) or for splitting one long rules file (use context-librarian-agent).",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

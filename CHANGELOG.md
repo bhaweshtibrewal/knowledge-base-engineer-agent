@@ -2,6 +2,12 @@
 
 All notable changes to Knowledge Base Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- The page has a new title: "Knowledge Base Engineer: one memory for all your AI tools". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.1
 
 - Fixed: the tool `version` of the server ran `git log` in the notes folder. A folder that came with its own `.git/config` could start a program on your computer that way. The git call no longer starts anything that config names. A plain `git clone` does not bring such a config, a zip or a copied folder can.
