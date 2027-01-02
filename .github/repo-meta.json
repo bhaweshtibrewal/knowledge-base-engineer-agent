@@ -1,5 +1,5 @@
 {
-  "description": "Knowledge Base Engineer Agent: AI knowledge base builder for AI tools, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It builds and serves a team's knowledge base for AI tools: one note per lesson with topic indexes, exact copies of pasted sources and retrieval that agents can use. Apache-2.0.",
+  "description": "Knowledge Base Engineer Agent: AI knowledge base builder for AI tools, a free, open-source AI agent skill for any AI assistant or agent. It builds and serves a team's knowledge base for AI tools: one note per lesson with topic indexes, exact copies of pasted sources and retrieval that agents can use. Apache-2.0.",
   "homepage": "https://bhaweshtibrewal.com/ai-agents/knowledge-base-engineer-agent/",
   "topics": [
     "knowledge-base",
@@ -12,16 +12,13 @@
     "context",
     "ai-memory",
     "agent-skills",
-    "claude-skills",
-    "claude-code-skill",
     "open-source",
-    "codex-skills",
-    "chatgpt-skills",
-    "gemini-skills",
-    "cursor-skills",
-    "copilot-skills",
     "ai-agent-skills",
-    "xtarvrse"
+    "xtarvrse",
+    "ai-assistant",
+    "agent-skill",
+    "skill-md",
+    "ai-coding-agent"
   ],
   "social_preview": "assets/social-preview.png"
 }
