@@ -221,3 +221,35 @@ def test_dead_links_folders_and_links_that_lead_out():
     code, text, _ = cli(B, d, "--out", out)
     assert code == 0 and text.startswith("1 files, 1 chunks, 0 refused, 3 not read") and "zebra" not in out.read_text(), text
     assert cli(B, d, "--check", out)[0] == 0
+
+
+# Found in the script sweep of 2 January 2027. Each of these failed before v0.5.4.
+def test_keys_in_the_usual_spellings_are_hidden():
+    word, long = "hunt" + "er2222", "a1B2" * 8
+    lines = ["OPENAI_API" + "_KEY=" + word, "DB_PASS" + "WORD=" + word, "**Pass" + "word:** " + word, "- `client_sec" + "ret`: " + word, "STRIPE_SEC" + "RET_KEY = " + word,
+             "sk-" + "or-v1-" + long, "sk" + "-" + long, "github" + "_pat_" + long, "AI" + "za" + long + "x1y", "glp" + "at-" + long, "whs" + "ec_" + long]
+    for line in lines:
+        text = tool(V.Notes(folder(a_DOT_md=f"# Mail\n{line}\nPort 25\n")), "fetch", path="a.md")[1]
+        assert "line hidden" in text and word not in text and long not in text and "Port 25" in text, line
+    for line in ("The task-force-of-the-whole-company-meets here.", "Passwords: never in a note.", "Ask for a secret santa: yes.", "See risk-assessment-of-the-new-office-building."):
+        assert line in tool(V.Notes(folder(a_DOT_md=f"# Mail\n{line}\n")), "fetch", path="a.md")[1], line
+
+
+def test_a_folder_that_is_not_there_is_no_empty_answer():
+    n = V.Notes(folder(a_DOT_md="# Refunds\nFourteen days.\n"))
+    failed, text = tool(n, "search", query="refunds", folder="polices")
+    assert failed and "no folder called polices" in text and "do not cover" not in text
+
+
+def test_a_cut_note_says_so():
+    n = V.Notes(folder(a_DOT_md="# Long\n" + ("word " * 60 + "\n") * 390, core_DOT_md="# Core\n" + "fact\n" * 500))
+    assert "[cut" in tool(n, "fetch", path="a.md")[1][-120:]
+    assert "500 lines" in tool(n, "core")[1][:80] or "501 lines" in tool(n, "core")[1][:80]
+    assert "[cut" not in tool(n, "fetch", path="a.md", start=1, end=20)[1]
+
+
+def test_words_with_accents_other_letters_and_numbers_are_found():
+    n = V.Notes(folder(a_DOT_md="# Übersicht\nBudget 2027 und Rückgabe.\n\n# Цены\nСкидка десять.\n"))
+    for query in ("2027", "rückgabe", "übersicht", "скидка"):
+        failed, text = tool(n, "search", query=query)
+        assert not failed and text.startswith("a.md:"), (query, text)

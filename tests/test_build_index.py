@@ -52,3 +52,16 @@ def test_check_cli_exit_codes():
     assert B.main([str(d), "--check", str(out)]) == 0
     (d / "policy.md").write_text("# Changed\n")
     assert B.main([str(d), "--check", str(out)]) == 1
+
+
+# Found in the script sweep of 2 January 2027. Each of these failed before v0.5.4.
+def test_search_finds_a_word_that_stands_once_in_a_long_section():
+    d = pathlib.Path(tempfile.mkdtemp())
+    (d / "a.md").write_text("# Office\n" + " ".join(f"{w} {w}" for w in "desk chair lamp door window floor wall roof stairs garden kitchen cellar".split()) + "\nThe plumber is called Ortega.\n")
+    assert [h["path"] for h in B.search(d, B.build(d), "ortega")] == ["a.md"]
+
+
+def test_the_first_heading_of_a_file_with_a_byte_mark():
+    d = pathlib.Path(tempfile.mkdtemp())
+    (d / "a.md").write_bytes(b"\xef\xbb\xbf# Refunds\nTen days.\n")
+    assert [c["heading"] for c in B.build(d)["chunks"]] == ["Refunds"]

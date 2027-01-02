@@ -30,7 +30,7 @@ NEW = "2026-07-28"
 OLD = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 META = "io.modelcontextprotocol/"
 MAX_LINES, MAX_CHARS = 400, 40_000
-KEY = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY|\b(?:sk|pk|rk)[-_](?:live|test|proj|ant)[-_][\w-]{8,}|\bgh[pousr]_\w{20,}|\bxox[abprs]-[\w-]{10,}|\bAKIA[0-9A-Z]{16}\b|(?i:\b(?:password|api[ _-]?key|secret)\b\s*[:=]\s*\S{6,})")
+KEY = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY|\b(?:sk|pk|rk)[-_](?:live|test|proj|ant)[-_][\w-]{8,}|(?<![A-Za-z])sk-[\w-]{20,}|\bgithub_pat_\w{20,}|\bAIza[\w-]{30,}|\bglpat-[\w-]{16,}|\bwhsec_\S{16,}|\bgh[pousr]_\w{20,}|\bxox[abprs]-[\w-]{10,}|\bAKIA[0-9A-Z]{16}\b|(?i:(?<![a-z])(?:password|passwd|api[ _-]?key|secret)(?:[ _-]?key)?[`*_\"']{0,4}\s{0,20}[:=][\s`*_\"']{0,20}\S{6,})")
 KEY_START, KEY_END = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY"), re.compile(r"-----END [A-Z ]*PRIVATE KEY")
 HIDDEN = "[line hidden: it looks like a key or a password]"
 READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
@@ -62,6 +62,11 @@ def safe_git(folder, *args, data=b""):
         return subprocess.run(cmd, input=data, capture_output=True, env=env, timeout=60)
     except (OSError, subprocess.TimeoutExpired):
         return subprocess.CompletedProcess(cmd, 127, b"", b"git did not run")
+
+
+def cut(lines):
+    text = "\n".join(lines)
+    return text if len(text) <= MAX_CHARS else text[:MAX_CHARS] + f"\n[cut after {MAX_CHARS:,} signs: fetch fewer lines at a time]"
 
 
 class Notes:
@@ -108,17 +113,18 @@ class Notes:
         if not wanted:
             raise Refused("give one or more words of three letters or more")
         hits, open_notes = [], {}
-        for c in index["chunks"]:
-            if folder and not c["path"].startswith(folder + "/"):
-                continue
+        inside = [c for c in index["chunks"] if not folder or c["path"].startswith(folder + "/")]
+        if not inside:
+            raise Refused(f"there is no folder called {folder[:80]} with notes in it. Search again without folder")
+        for c in inside:
             lines = open_notes.get(c["path"]) or open_notes.setdefault(c["path"], self.read(c["path"]))
             body = "\n".join(lines[c["lines"][0] - 1:c["lines"][1]])
-            words, head = set(re.findall(r"[a-z][a-z0-9-]{2,}", body.lower())), c["heading"].lower()
+            words, head = set(build_index.WORD.findall(body.lower())), c["heading"].lower()
             score = sum((w in words) + 2 * (w in head) for w in wanted)
             if score:
                 hits.append((score, c, body))
         hits.sort(key=lambda x: (-x[0], x[1]["path"], x[1]["lines"][0]))
-        return hits[:max(1, min(10, int(limit or 5)))], len(index["chunks"])
+        return hits[:max(1, min(10, int(limit or 5)))], len(inside)
 
     def call(self, name, args):
         if name == "search":
@@ -132,13 +138,12 @@ class Notes:
             b = min(len(lines), int(args.get("end") or len(lines)), a + MAX_LINES - 1)
             if a > len(lines) or b < a:
                 raise Refused(f"{rel} has {len(lines)} lines")
-            text = "\n".join(lines[a - 1:b])[:MAX_CHARS]
-            return f"{rel}:{a}-{b} of {len(lines)} lines\n{text}"
+            return f"{rel}:{a}-{b} of {len(lines)} lines\n{cut(lines[a - 1:b])}"
         if name == "core":
             if self.core_name not in self.refresh()["files"]:
                 return f"There is no core page yet. The owner can add {self.core_name}. Use search."
             rel, lines = self.lines(self.core_name)
-            return f"{rel}:1-{min(len(lines), MAX_LINES)}\n" + "\n".join(lines[:MAX_LINES])[:MAX_CHARS]
+            return f"{rel}:1-{min(len(lines), MAX_LINES)} of {len(lines)} lines\n" + cut(lines[:MAX_LINES])
         if name == "version":
             index = self.refresh()
             last = max(self.mark, key=lambda m: m[1])

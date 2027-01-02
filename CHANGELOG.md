@@ -2,6 +2,16 @@
 
 All notable changes to Knowledge Base Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.4
+
+- Fixed: `serve.py` showed lines such as `OPENAI_API_KEY=...`, `DB_PASSWORD=...` and a password after a bold label. They are hidden now. So are more
+  kinds of keys: OpenRouter, older OpenAI, GitHub, Google and GitLab.
+- Fixed: a search in a folder that does not exist answered that the notes do not cover the question. It says now that there is no such folder.
+- Fixed: a long note was cut without a word. The answer says so now and names the number of lines.
+- Fixed: words with accents, in other alphabets and numbers such as 2027 were not found.
+- Fixed: `build_index.py --search` found only the 12 most used words of a section.
+- Fixed: the first heading of a file saved with a byte mark was lost.
+
 ## v0.5.3
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

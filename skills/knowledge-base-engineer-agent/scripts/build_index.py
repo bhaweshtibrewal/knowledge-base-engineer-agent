@@ -18,6 +18,7 @@ import re
 import sys
 
 DENY = ["*.env", ".env*", "*secret*", "*credential*", "*token*", "*.pem", "*.key", "*password*"]
+WORD = re.compile(r"[^\W_](?:[^\W_]|-){2,}")  # three signs or more, in any language, also 2027
 STOP = set("the a an and or of to in on for is are be it this that with as by at from not no never".split())
 
 
@@ -27,7 +28,7 @@ def denied(rel):
 
 
 def terms(text, n=12):
-    words = [w for w in re.findall(r"[a-z][a-z0-9-]{2,}", text.lower()) if w not in STOP]
+    words = [w for w in WORD.findall(text.lower()) if w not in STOP]
     return [w for w, _ in collections.Counter(words).most_common(n)]
 
 
@@ -66,7 +67,7 @@ def build(corpus):
             links.append(rel)
             continue
         files[rel] = file_hash(p)
-        for heading, a, b, body in chunks(p.read_text(encoding="utf-8", errors="ignore")):
+        for heading, a, b, body in chunks(p.read_text(encoding="utf-8-sig", errors="ignore")):
             items.append({"path": rel, "heading": heading, "lines": [a, b],
                           "sha": hashlib.sha256(body.encode()).hexdigest()[:16], "terms": terms(heading + " " + body)})
     return {"files": files, "chunks": items, "refused": refused, "links": links}
@@ -89,18 +90,17 @@ def stale(corpus, index):
 
 def search(corpus, index, query, k=5):
     q = terms(query, 20)
-    scored = []
+    scored, texts = [], {}
     for c in index["chunks"]:
-        score = sum(1 for t in q if t in c["terms"]) + sum(1 for t in q if t in c["heading"].lower())
+        if c["path"] not in texts:
+            texts[c["path"]] = (pathlib.Path(corpus) / c["path"]).read_text(encoding="utf-8-sig", errors="ignore").splitlines()
+        text = "\n".join(texts[c["path"]][c["lines"][0] - 1:c["lines"][1]])
+        words = set(WORD.findall(text.lower()))  # all of them: the index names only the 12 most used
+        score = sum(1 for t in q if t in words) + sum(1 for t in q if t in c["heading"].lower())
         if score:
-            scored.append((score, c))
+            scored.append((score, c, text))
     scored.sort(key=lambda x: -x[0])
-    out = []
-    for score, c in scored[:k]:
-        lines = (pathlib.Path(corpus) / c["path"]).read_text(encoding="utf-8").splitlines()
-        a, b = c["lines"]
-        out.append({"path": c["path"], "lines": c["lines"], "score": score, "text": "\n".join(lines[a - 1:b])})
-    return out
+    return [{"path": c["path"], "lines": c["lines"], "score": score, "text": text} for score, c, text in scored[:k]]
 
 
 def main(argv=None):
